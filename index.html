@@ -1410,7 +1410,11 @@ mark{background:#FEF08A;padding:0 1px;border-radius:2px;}
 #hpPreviewHost .hp-stage{width:1240px;height:720px;transform-origin:top left;pointer-events:none;overflow:hidden;position:relative;} #hpPreviewHost .hp-wrap{min-height:720px;}
 #hpPreviewHost .hp-bg{position:absolute;}
 #pageBgSelect{max-width:360px;}
-#pageBgSelect option{background:#fff;color:#0B1630;}
+/* dropdown lists (all selects): readable in every theme and in light mode */
+select option,select optgroup{background-color:#fff;color:#0B1630;}
+body:not(.light-mode) select{color-scheme:dark;}
+body:not(.light-mode) select option,body:not(.light-mode) select optgroup{background-color:var(--p,#0F1B3A);color:#F5F7FF;}
+body:not(.light-mode) select option:checked{background-color:var(--primary,#3B82F6);color:#fff;}
 @media(max-width:576px){#pageBgSelect{max-width:100%;}}
 body[data-pt]{--glass-bg:rgba(255,255,255,.08);--glass-hover:rgba(255,255,255,.13);--glass-border:rgba(255,255,255,.15);--glass-blur:15px;--glass-radius:18px;--glass-shadow:0 8px 32px rgba(0,0,0,.25);}
 body[data-pt]:not(.light-mode){--bg:var(--p);--surface:color-mix(in srgb,var(--p) 90%,#fff);--surface-2:var(--glass-bg);--border:var(--glass-border);--text:#F5F7FF;--text-muted:rgba(255,255,255,.76);--text-faint:rgba(255,255,255,.6);
