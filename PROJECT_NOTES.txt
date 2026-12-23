@@ -1,0 +1,17 @@
+SIMPLIAXIS DASHBOARD PROJECT PACKAGE
+
+Included:
+- index.html: main dashboard application
+- about.html: About page
+- firebase-config.js and firebase-db.js: Firebase integration
+- functions/api/ai.js: Cloudflare Pages AI function
+- SalesVsTarget.gs: Google Apps Script backend for Sales vs Target
+- README.md and deployment guides
+- design-assets/: uploaded design/background reference images
+
+IMPORTANT CHECK BEFORE DEPLOYMENT:
+1. The supplied project references help.html, but no help.html file was present in the uploaded files. Add the intended Help Center file before deploying if the Help link should work.
+2. firebase-config.js contains blank configuration values. Configure Firebase only if you intend to use Firestore; otherwise the app uses its local fallback.
+3. Verify SPREADSHEET_ID and the deployed Apps Script /exec URL in SalesVsTarget.gs before deployment.
+4. The package includes the supplied source files; it has not been deployed or live-tested against your Google Sheets, Firebase project, or Cloudflare account.
+5. Review Firestore Security Rules and authentication before enabling shared production data.

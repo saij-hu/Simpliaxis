@@ -1,0 +1,33 @@
+SIMPLIAXIS DASHBOARD — SALES EXECUTIVE DELETION (TARGET MANAGEMENT)
+
+WHAT CHANGED
+- Deleting an executive in Target Management now removes them from the active roster and from Sales vs Target
+  immediately (no refresh), for the CURRENT month and every UPCOMING month.
+- Their target rows for the current + upcoming months are deleted. Earlier months' target rows, and all lead /
+  sales / payment records, are never touched.
+- The removal is stored in the shared spreadsheet (new tab "RemovedExecutives", created automatically), so it
+  applies on every browser and device. Nobody is auto-added back from old sheet rows.
+- The removal lasts until the executive is added again with "+ Add Sales Executive". (Previously a deleted name
+  could not be added back at all - that is fixed.) A re-added executive starts with no target for the current
+  and upcoming months; assign a new one manually.
+- The Apps Script also refuses to write a target for a removed executive (current/upcoming months), so a stale
+  browser cannot silently recreate rows.
+
+DEPLOY (two parts, same as the earlier target fixes)
+A. Cloudflare Pages: deploy the new index.html (keep the other files as they are), then hard-refresh (Ctrl+F5).
+B. Google Apps Script:
+   1. Open the Apps Script project connected to the SalesVsTarget sheet. Back up the current code.
+   2. Replace it with SalesVsTarget.gs from this package (check SPREADSHEET_ID is still correct). Save.
+   3. Deploy > Manage deployments > edit the existing Web App > New version > Deploy (keep the same /exec URL).
+   4. Open the /exec URL in a browser: it should show success:true, a salesVsTarget array and
+      removedExecutives: [].
+
+WITHOUT STEP B the dashboard still removes the executive in the browser that did the deletion, and shows a
+notice that the updated script is needed for the removal to apply on other devices.
+
+NOTES
+- Months before the current month: an executive removed today is not listed in Sales vs Target for any month,
+  because Sales vs Target shows only executives currently in Target Management. Their earlier target rows stay
+  in the sheet and show again if they are re-added.
+- Tested against an in-memory stand-in for Google Sheets; please verify once on your live sheet with a test
+  executive (delete, check the SalesVsTarget + RemovedExecutives tabs, then add back).
